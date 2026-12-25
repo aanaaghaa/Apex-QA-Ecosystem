@@ -1,0 +1,788 @@
+{
+  "scenarios": [
+    {
+      "scenario_id": "TC_001",
+      "title": "Positive E2E: Guest Multi-Item Checkout with Cart Concurrency",
+      "feature_name": "Guest Multi-Item Checkout and Cart Concurrency",
+      "category": "Positive_E2E",
+      "pages_involved": [
+        "home",
+        "category_power_tools",
+        "checkout"
+      ],
+      "requires_api_seeding": false,
+      "steps": [
+        {
+          "step_type": "Given",
+          "page_slug": "home",
+          "action_description": "an unauthenticated guest user is on the Toolshop home page",
+          "target_locator": "",
+          "test_data": ""
+        },
+        {
+          "step_type": "When",
+          "page_slug": "category_power_tools",
+          "action_description": "the user filters the product catalog by category \"Power Tools\"",
+          "target_locator": "",
+          "test_data": ""
+        },
+        {
+          "step_type": "And",
+          "page_slug": "category_power_tools",
+          "action_description": "the user selects \"Cordless Drill\" and adds it to the cart",
+          "target_locator": "[data-test='product-01M6H557C8YJH39707C888KKFX']",
+          "test_data": ""
+        },
+        {
+          "step_type": "And",
+          "page_slug": "checkout",
+          "action_description": "the user navigates to the checkout cart page",
+          "target_locator": "[data-test='nav-cart']",
+          "test_data": ""
+        },
+        {
+          "step_type": "And",
+          "page_slug": "checkout",
+          "action_description": "the user rapidly updates the quantity input from \"1\" to \"2\" and immediately to \"5\"",
+          "target_locator": "[data-test='product-quantity']",
+          "test_data": "5"
+        },
+        {
+          "step_type": "And",
+          "page_slug": "home",
+          "action_description": "the user returns to the home page and adds \"Hammer\" to the cart",
+          "target_locator": "[data-test='product-01M6H557AV4V7JXRQYTBQJN63H']",
+          "test_data": ""
+        },
+        {
+          "step_type": "And",
+          "page_slug": "checkout",
+          "action_description": "User clicks wizard progression button 'proceed-1'",
+          "target_locator": "[data-test='proceed-1']",
+          "test_data": ""
+        },
+        {
+          "step_type": "And",
+          "page_slug": "checkout",
+          "action_description": "the user proceeds through the checkout wizard using \"Continue as Guest\" with valid shipping details",
+          "target_locator": "[data-test='guest-submit']",
+          "test_data": "{\"guest-email\":\"guest@example.com\",\"guest-first-name\":\"John\",\"guest-last-name\":\"Doe\"}"
+        },
+        {
+          "step_type": "And",
+          "page_slug": "checkout",
+          "action_description": "User clicks wizard progression button 'proceed-3'",
+          "target_locator": "[data-test='proceed-3']",
+          "test_data": ""
+        },
+        {
+          "step_type": "And",
+          "page_slug": "checkout",
+          "action_description": "the user selects \"Bank Transfer\" as the payment method",
+          "target_locator": "[data-test='payment-method']",
+          "test_data": "{\"payment-method\":\"Bank Transfer\"}"
+        },
+        {
+          "step_type": "And",
+          "page_slug": "checkout",
+          "action_description": "the user submits the final order",
+          "target_locator": "[data-test='finish']",
+          "test_data": ""
+        },
+        {
+          "step_type": "Then",
+          "page_slug": "checkout",
+          "action_description": "the cart should reflect quantity \"5\" without race-condition errors",
+          "target_locator": "",
+          "test_data": ""
+        },
+        {
+          "step_type": "And",
+          "page_slug": "checkout",
+          "action_description": "the \"Cordless Drill\" line item subtotal should equal \"Unit Price x 5\"",
+          "target_locator": "",
+          "test_data": "\"$14.15 x 5 = $70.75\""
+        },
+        {
+          "step_type": "And",
+          "page_slug": "checkout",
+          "action_description": "the Grand Total should equal the sum of all line item subtotals",
+          "target_locator": "",
+          "test_data": "\"$70.75 + $73.59 = $144.34\""
+        },
+        {
+          "step_type": "And",
+          "page_slug": "checkout",
+          "action_description": "the confirmation screen should display a unique Invoice Number",
+          "target_locator": "",
+          "test_data": "\"Invoice Number: 123456\""
+        }
+      ]
+    },
+    {
+      "scenario_id": "TC_002",
+      "title": "Negative Validation: Guest Checkout with Invalid Shipping Details",
+      "feature_name": "Guest Multi-Item Checkout and Cart Concurrency",
+      "category": "Negative_Validation",
+      "pages_involved": [
+        "home",
+        "category_power_tools",
+        "checkout"
+      ],
+      "requires_api_seeding": false,
+      "steps": [
+        {
+          "step_type": "Given",
+          "page_slug": "home",
+          "action_description": "an unauthenticated guest user is on the Toolshop home page",
+          "target_locator": "",
+          "test_data": ""
+        },
+        {
+          "step_type": "When",
+          "page_slug": "category_power_tools",
+          "action_description": "the user filters the product catalog by category \"Power Tools\"",
+          "target_locator": "",
+          "test_data": ""
+        },
+        {
+          "step_type": "And",
+          "page_slug": "category_power_tools",
+          "action_description": "the user selects \"Cordless Drill\" and adds it to the cart",
+          "target_locator": "[data-test='product-01M6H557C8YJH39707C888KKFX']",
+          "test_data": ""
+        },
+        {
+          "step_type": "And",
+          "page_slug": "checkout",
+          "action_description": "the user navigates to the checkout cart page",
+          "target_locator": "[data-test='nav-cart']",
+          "test_data": ""
+        },
+        {
+          "step_type": "And",
+          "page_slug": "checkout",
+          "action_description": "the user rapidly updates the quantity input from \"1\" to \"2\" and immediately to \"5\"",
+          "target_locator": "[data-test='product-quantity']",
+          "test_data": "5"
+        },
+        {
+          "step_type": "And",
+          "page_slug": "home",
+          "action_description": "the user returns to the home page and adds \"Hammer\" to the cart",
+          "target_locator": "[data-test='product-01M6H557AV4V7JXRQYTBQJN63H']",
+          "test_data": ""
+        },
+        {
+          "step_type": "And",
+          "page_slug": "checkout",
+          "action_description": "User clicks wizard progression button 'proceed-1'",
+          "target_locator": "[data-test='proceed-1']",
+          "test_data": ""
+        },
+        {
+          "step_type": "And",
+          "page_slug": "checkout",
+          "action_description": "the user proceeds through the checkout wizard using \"Continue as Guest\" with invalid shipping details",
+          "target_locator": "[data-test='guest-submit']",
+          "test_data": "{\"guest-email\":\"invalid-email\",\"guest-first-name\":\"\",\"guest-last-name\":\"\"}"
+        },
+        {
+          "step_type": "Then",
+          "page_slug": "checkout",
+          "action_description": "the user should see an error message for invalid shipping details",
+          "target_locator": "",
+          "test_data": "\"Please enter a valid email address and complete all required fields.\""
+        },
+        {
+          "step_type": "And",
+          "page_slug": "checkout",
+          "action_description": "User clicks wizard progression button 'proceed-3'",
+          "target_locator": "[data-test='proceed-3']",
+          "test_data": ""
+        }
+      ]
+    },
+    {
+      "scenario_id": "TC_003",
+      "title": "Boundary Stress: Guest Checkout with Maximum Quantity",
+      "feature_name": "Guest Multi-Item Checkout and Cart Concurrency",
+      "category": "Boundary_Stress",
+      "pages_involved": [
+        "home",
+        "category_power_tools",
+        "checkout"
+      ],
+      "requires_api_seeding": false,
+      "steps": [
+        {
+          "step_type": "Given",
+          "page_slug": "home",
+          "action_description": "an unauthenticated guest user is on the Toolshop home page",
+          "target_locator": "",
+          "test_data": ""
+        },
+        {
+          "step_type": "When",
+          "page_slug": "category_power_tools",
+          "action_description": "the user filters the product catalog by category \"Power Tools\"",
+          "target_locator": "",
+          "test_data": ""
+        },
+        {
+          "step_type": "And",
+          "page_slug": "category_power_tools",
+          "action_description": "the user selects \"Cordless Drill\" and adds it to the cart",
+          "target_locator": "[data-test='product-01M6H557C8YJH39707C888KKFX']",
+          "test_data": ""
+        },
+        {
+          "step_type": "And",
+          "page_slug": "checkout",
+          "action_description": "the user navigates to the checkout cart page",
+          "target_locator": "[data-test='nav-cart']",
+          "test_data": ""
+        },
+        {
+          "step_type": "And",
+          "page_slug": "checkout",
+          "action_description": "the user updates the quantity input to the maximum allowed quantity",
+          "target_locator": "[data-test='product-quantity']",
+          "test_data": "100"
+        },
+        {
+          "step_type": "And",
+          "page_slug": "home",
+          "action_description": "the user returns to the home page and adds \"Hammer\" to the cart",
+          "target_locator": "[data-test='product-01M6H557AV4V7JXRQYTBQJN63H']",
+          "test_data": ""
+        },
+        {
+          "step_type": "And",
+          "page_slug": "checkout",
+          "action_description": "User clicks wizard progression button 'proceed-1'",
+          "target_locator": "[data-test='proceed-1']",
+          "test_data": ""
+        },
+        {
+          "step_type": "And",
+          "page_slug": "checkout",
+          "action_description": "the user proceeds through the checkout wizard using \"Continue as Guest\" with valid shipping details",
+          "target_locator": "[data-test='guest-submit']",
+          "test_data": "{\"guest-email\":\"guest@example.com\",\"guest-first-name\":\"John\",\"guest-last-name\":\"Doe\"}"
+        },
+        {
+          "step_type": "And",
+          "page_slug": "checkout",
+          "action_description": "User clicks wizard progression button 'proceed-3'",
+          "target_locator": "[data-test='proceed-3']",
+          "test_data": ""
+        },
+        {
+          "step_type": "And",
+          "page_slug": "checkout",
+          "action_description": "the user selects \"Bank Transfer\" as the payment method",
+          "target_locator": "[data-test='payment-method']",
+          "test_data": "{\"payment-method\":\"Bank Transfer\"}"
+        },
+        {
+          "step_type": "And",
+          "page_slug": "checkout",
+          "action_description": "the user submits the final order",
+          "target_locator": "[data-test='finish']",
+          "test_data": ""
+        },
+        {
+          "step_type": "Then",
+          "page_slug": "checkout",
+          "action_description": "the cart should reflect quantity \"100\" without race-condition errors",
+          "target_locator": "",
+          "test_data": ""
+        },
+        {
+          "step_type": "And",
+          "page_slug": "checkout",
+          "action_description": "the \"Cordless Drill\" line item subtotal should equal \"Unit Price x 100\"",
+          "target_locator": "",
+          "test_data": "\"$14.15 x 100 = $1415.00\""
+        },
+        {
+          "step_type": "And",
+          "page_slug": "checkout",
+          "action_description": "the Grand Total should equal the sum of all line item subtotals",
+          "target_locator": "",
+          "test_data": "\"$1415.00 + $73.59 = $1488.59\""
+        },
+        {
+          "step_type": "And",
+          "page_slug": "checkout",
+          "action_description": "the confirmation screen should display a unique Invoice Number",
+          "target_locator": "",
+          "test_data": "\"Invoice Number: 123456\""
+        }
+      ]
+    },
+    {
+      "scenario_id": "TC_004",
+      "title": "Concurrency: Rapid Cart Mutations and Checkout",
+      "feature_name": "Guest Multi-Item Checkout and Cart Concurrency",
+      "category": "API_UI_Hybrid",
+      "pages_involved": [
+        "home",
+        "category_power_tools",
+        "checkout"
+      ],
+      "requires_api_seeding": false,
+      "steps": [
+        {
+          "step_type": "Given",
+          "page_slug": "home",
+          "action_description": "an unauthenticated guest user is on the Toolshop home page",
+          "target_locator": "",
+          "test_data": ""
+        },
+        {
+          "step_type": "When",
+          "page_slug": "category_power_tools",
+          "action_description": "the user filters the product catalog by category \"Power Tools\"",
+          "target_locator": "",
+          "test_data": ""
+        },
+        {
+          "step_type": "And",
+          "page_slug": "category_power_tools",
+          "action_description": "the user selects \"Cordless Drill\" and adds it to the cart",
+          "target_locator": "[data-test='product-01M6H557C8YJH39707C888KKFX']",
+          "test_data": ""
+        },
+        {
+          "step_type": "And",
+          "page_slug": "checkout",
+          "action_description": "the user navigates to the checkout cart page",
+          "target_locator": "[data-test='nav-cart']",
+          "test_data": ""
+        },
+        {
+          "step_type": "And",
+          "page_slug": "checkout",
+          "action_description": "the user rapidly updates the quantity input from \"1\" to \"2\" and immediately to \"5\"",
+          "target_locator": "[data-test='product-quantity']",
+          "test_data": "5"
+        },
+        {
+          "step_type": "And",
+          "page_slug": "home",
+          "action_description": "the user returns to the home page and adds \"Hammer\" to the cart",
+          "target_locator": "[data-test='product-01M6H557AV4V7JXRQYTBQJN63H']",
+          "test_data": ""
+        },
+        {
+          "step_type": "And",
+          "page_slug": "checkout",
+          "action_description": "User clicks wizard progression button 'proceed-1'",
+          "target_locator": "[data-test='proceed-1']",
+          "test_data": ""
+        },
+        {
+          "step_type": "And",
+          "page_slug": "checkout",
+          "action_description": "the user proceeds through the checkout wizard using \"Continue as Guest\" with valid shipping details",
+          "target_locator": "[data-test='guest-submit']",
+          "test_data": "{\"guest-email\":\"guest@example.com\",\"guest-first-name\":\"John\",\"guest-last-name\":\"Doe\"}"
+        },
+        {
+          "step_type": "And",
+          "page_slug": "checkout",
+          "action_description": "User clicks wizard progression button 'proceed-3'",
+          "target_locator": "[data-test='proceed-3']",
+          "test_data": ""
+        },
+        {
+          "step_type": "And",
+          "page_slug": "checkout",
+          "action_description": "the user selects \"Bank Transfer\" as the payment method",
+          "target_locator": "[data-test='payment-method']",
+          "test_data": "{\"payment-method\":\"Bank Transfer\"}"
+        },
+        {
+          "step_type": "And",
+          "page_slug": "checkout",
+          "action_description": "the user submits the final order",
+          "target_locator": "[data-test='finish']",
+          "test_data": ""
+        },
+        {
+          "step_type": "Then",
+          "page_slug": "checkout",
+          "action_description": "the cart should reflect quantity \"5\" without race-condition errors",
+          "target_locator": "",
+          "test_data": ""
+        },
+        {
+          "step_type": "And",
+          "page_slug": "checkout",
+          "action_description": "the \"Cordless Drill\" line item subtotal should equal \"Unit Price x 5\"",
+          "target_locator": "",
+          "test_data": "\"$14.15 x 5 = $70.75\""
+        },
+        {
+          "step_type": "And",
+          "page_slug": "checkout",
+          "action_description": "the Grand Total should equal the sum of all line item subtotals",
+          "target_locator": "",
+          "test_data": "\"$70.75 + $73.59 = $144.34\""
+        },
+        {
+          "step_type": "And",
+          "page_slug": "checkout",
+          "action_description": "the confirmation screen should display a unique Invoice Number",
+          "target_locator": "",
+          "test_data": "\"Invoice Number: 123456\""
+        }
+      ]
+    },
+    {
+      "scenario_id": "TC_005",
+      "title": "Authenticated user account form negative validation and request blocking",
+      "feature_name": "API-UI Hybrid Resiliency Loop",
+      "category": "Negative_Validation",
+      "pages_involved": [
+        "api_backend",
+        "auth_login",
+        "account_profile"
+      ],
+      "requires_api_seeding": true,
+      "steps": [
+        {
+          "step_type": "Given",
+          "page_slug": "api_backend",
+          "action_description": "A new user profile has been created via the backend API",
+          "target_locator": "POST /users/register",
+          "test_data": "{\"first_name\":\"John\",\"last_name\":\"Doe\",\"address\":{\"street\":\"123 Main St\",\"city\":\"Anytown\",\"state\":\"CA\",\"country\":\"US\",\"postal_code\":\"12345\"},\"phone\":\"1234567890\",\"dob\":\"1990-01-01\",\"password\":\"ApexQa#9482!Tz\",\"email\":\"john.doe@example.com\"}"
+        },
+        {
+          "step_type": "And",
+          "page_slug": "auth_login",
+          "action_description": "The user is logged into the application via the UI with those credentials",
+          "target_locator": "[data-test='email']",
+          "test_data": "john.doe@example.com"
+        },
+        {
+          "step_type": "And",
+          "page_slug": "auth_login",
+          "action_description": "The user is logged into the application via the UI with those credentials",
+          "target_locator": "[data-test='password']",
+          "test_data": "ApexQa#9482!Tz"
+        },
+        {
+          "step_type": "And",
+          "page_slug": "auth_login",
+          "action_description": "The user submits the login form",
+          "target_locator": "[data-test='login-submit']",
+          "test_data": ""
+        },
+        {
+          "step_type": "When",
+          "page_slug": "account_profile",
+          "action_description": "The user navigates to the 'My Profile' page",
+          "target_locator": "[data-test='nav-my-profile']",
+          "test_data": ""
+        },
+        {
+          "step_type": "And",
+          "page_slug": "account_profile",
+          "action_description": "The user clears the required 'Phone' field",
+          "target_locator": "[data-test='phone']",
+          "test_data": ""
+        },
+        {
+          "step_type": "And",
+          "page_slug": "account_profile",
+          "action_description": "The user enters a new password below the minimum length in the 'Change Password' form",
+          "target_locator": "[data-test='new-password']",
+          "test_data": "123"
+        },
+        {
+          "step_type": "And",
+          "page_slug": "account_profile",
+          "action_description": "The user attempts to submit the changes",
+          "target_locator": "[data-test='change-password-submit']",
+          "test_data": ""
+        },
+        {
+          "step_type": "Then",
+          "page_slug": "account_profile",
+          "action_description": "The UI should display active field validation errors",
+          "target_locator": "",
+          "test_data": "Password must be at least 8 characters long."
+        },
+        {
+          "step_type": "And",
+          "page_slug": "api_backend",
+          "action_description": "The update request should be blocked from reaching the backend API",
+          "target_locator": "POST /users/update",
+          "test_data": ""
+        },
+        {
+          "step_type": "And",
+          "page_slug": "account_profile",
+          "action_description": "The application should remain stable with no unhandled console errors",
+          "target_locator": "",
+          "test_data": ""
+        }
+      ]
+    },
+    {
+      "scenario_id": "TC_006",
+      "title": "Positive validation for user profile update",
+      "feature_name": "API-UI Hybrid Resiliency Loop",
+      "category": "Positive_E2E",
+      "pages_involved": [
+        "api_backend",
+        "auth_login",
+        "account_profile"
+      ],
+      "requires_api_seeding": true,
+      "steps": [
+        {
+          "step_type": "Given",
+          "page_slug": "api_backend",
+          "action_description": "A new user profile has been created via the backend API",
+          "target_locator": "POST /users/register",
+          "test_data": "{\"first_name\":\"John\",\"last_name\":\"Doe\",\"address\":{\"street\":\"123 Main St\",\"city\":\"Anytown\",\"state\":\"CA\",\"country\":\"US\",\"postal_code\":\"12345\"},\"phone\":\"1234567890\",\"dob\":\"1990-01-01\",\"password\":\"ApexQa#9482!Tz\",\"email\":\"john.doe@example.com\"}"
+        },
+        {
+          "step_type": "And",
+          "page_slug": "auth_login",
+          "action_description": "The user is logged into the application via the UI with those credentials",
+          "target_locator": "[data-test='email']",
+          "test_data": "john.doe@example.com"
+        },
+        {
+          "step_type": "And",
+          "page_slug": "auth_login",
+          "action_description": "The user is logged into the application via the UI with those credentials",
+          "target_locator": "[data-test='password']",
+          "test_data": "ApexQa#9482!Tz"
+        },
+        {
+          "step_type": "And",
+          "page_slug": "auth_login",
+          "action_description": "The user submits the login form",
+          "target_locator": "[data-test='login-submit']",
+          "test_data": ""
+        },
+        {
+          "step_type": "When",
+          "page_slug": "account_profile",
+          "action_description": "The user navigates to the 'My Profile' page",
+          "target_locator": "[data-test='nav-my-profile']",
+          "test_data": ""
+        },
+        {
+          "step_type": "And",
+          "page_slug": "account_profile",
+          "action_description": "The user updates the 'Phone' field with a valid number",
+          "target_locator": "[data-test='phone']",
+          "test_data": "9876543210"
+        },
+        {
+          "step_type": "And",
+          "page_slug": "account_profile",
+          "action_description": "The user enters a valid new password in the 'Change Password' form",
+          "target_locator": "[data-test='new-password']",
+          "test_data": "NewPassword#123"
+        },
+        {
+          "step_type": "And",
+          "page_slug": "account_profile",
+          "action_description": "The user confirms the new password",
+          "target_locator": "[data-test='new-password-confirm']",
+          "test_data": "NewPassword#123"
+        },
+        {
+          "step_type": "And",
+          "page_slug": "account_profile",
+          "action_description": "The user submits the changes",
+          "target_locator": "[data-test='change-password-submit']",
+          "test_data": ""
+        },
+        {
+          "step_type": "Then",
+          "page_slug": "account_profile",
+          "action_description": "The UI should display a success message",
+          "target_locator": "",
+          "test_data": "Profile updated successfully."
+        }
+      ]
+    },
+    {
+      "scenario_id": "TC_007",
+      "title": "Boundary stress test for phone number field",
+      "feature_name": "API-UI Hybrid Resiliency Loop",
+      "category": "Boundary_Stress",
+      "pages_involved": [
+        "api_backend",
+        "auth_login",
+        "account_profile"
+      ],
+      "requires_api_seeding": true,
+      "steps": [
+        {
+          "step_type": "Given",
+          "page_slug": "api_backend",
+          "action_description": "A new user profile has been created via the backend API",
+          "target_locator": "POST /users/register",
+          "test_data": "{\"first_name\":\"John\",\"last_name\":\"Doe\",\"address\":{\"street\":\"123 Main St\",\"city\":\"Anytown\",\"state\":\"CA\",\"country\":\"US\",\"postal_code\":\"12345\"},\"phone\":\"1234567890\",\"dob\":\"1990-01-01\",\"password\":\"ApexQa#9482!Tz\",\"email\":\"john.doe@example.com\"}"
+        },
+        {
+          "step_type": "And",
+          "page_slug": "auth_login",
+          "action_description": "The user is logged into the application via the UI with those credentials",
+          "target_locator": "[data-test='email']",
+          "test_data": "john.doe@example.com"
+        },
+        {
+          "step_type": "And",
+          "page_slug": "auth_login",
+          "action_description": "The user is logged into the application via the UI with those credentials",
+          "target_locator": "[data-test='password']",
+          "test_data": "ApexQa#9482!Tz"
+        },
+        {
+          "step_type": "And",
+          "page_slug": "auth_login",
+          "action_description": "The user submits the login form",
+          "target_locator": "[data-test='login-submit']",
+          "test_data": ""
+        },
+        {
+          "step_type": "When",
+          "page_slug": "account_profile",
+          "action_description": "The user navigates to the 'My Profile' page",
+          "target_locator": "[data-test='nav-my-profile']",
+          "test_data": ""
+        },
+        {
+          "step_type": "And",
+          "page_slug": "account_profile",
+          "action_description": "The user enters a phone number with maximum length",
+          "target_locator": "[data-test='phone']",
+          "test_data": "123456789012345"
+        },
+        {
+          "step_type": "And",
+          "page_slug": "account_profile",
+          "action_description": "The user submits the changes",
+          "target_locator": "[data-test='change-password-submit']",
+          "test_data": ""
+        },
+        {
+          "step_type": "Then",
+          "page_slug": "account_profile",
+          "action_description": "The UI should display active field validation errors",
+          "target_locator": "",
+          "test_data": "Phone number must be 10 digits long."
+        }
+      ]
+    },
+    {
+      "scenario_id": "TC_008",
+      "title": "Concurrency test for simultaneous profile updates",
+      "feature_name": "API-UI Hybrid Resiliency Loop",
+      "category": "Concurrency",
+      "pages_involved": [
+        "api_backend",
+        "auth_login",
+        "account_profile"
+      ],
+      "requires_api_seeding": true,
+      "steps": [
+        {
+          "step_type": "Given",
+          "page_slug": "api_backend",
+          "action_description": "A new user profile has been created via the backend API",
+          "target_locator": "POST /users/register",
+          "test_data": "{\"first_name\":\"John\",\"last_name\":\"Doe\",\"address\":{\"street\":\"123 Main St\",\"city\":\"Anytown\",\"state\":\"CA\",\"country\":\"US\",\"postal_code\":\"12345\"},\"phone\":\"1234567890\",\"dob\":\"1990-01-01\",\"password\":\"ApexQa#9482!Tz\",\"email\":\"john.doe@example.com\"}"
+        },
+        {
+          "step_type": "And",
+          "page_slug": "auth_login",
+          "action_description": "The user is logged into the application via the UI with those credentials",
+          "target_locator": "[data-test='email']",
+          "test_data": "john.doe@example.com"
+        },
+        {
+          "step_type": "And",
+          "page_slug": "auth_login",
+          "action_description": "The user is logged into the application via the UI with those credentials",
+          "target_locator": "[data-test='password']",
+          "test_data": "ApexQa#9482!Tz"
+        },
+        {
+          "step_type": "And",
+          "page_slug": "auth_login",
+          "action_description": "The user submits the login form",
+          "target_locator": "[data-test='login-submit']",
+          "test_data": ""
+        },
+        {
+          "step_type": "When",
+          "page_slug": "account_profile",
+          "action_description": "The user navigates to the 'My Profile' page",
+          "target_locator": "[data-test='nav-my-profile']",
+          "test_data": ""
+        },
+        {
+          "step_type": "And",
+          "page_slug": "account_profile",
+          "action_description": "The user updates the 'Phone' field with a valid number",
+          "target_locator": "[data-test='phone']",
+          "test_data": "9876543210"
+        },
+        {
+          "step_type": "And",
+          "page_slug": "account_profile",
+          "action_description": "The user enters a valid new password in the 'Change Password' form",
+          "target_locator": "[data-test='new-password']",
+          "test_data": "NewPassword#123"
+        },
+        {
+          "step_type": "And",
+          "page_slug": "account_profile",
+          "action_description": "The user confirms the new password",
+          "target_locator": "[data-test='new-password-confirm']",
+          "test_data": "NewPassword#123"
+        },
+        {
+          "step_type": "And",
+          "page_slug": "account_profile",
+          "action_description": "The user submits the changes",
+          "target_locator": "[data-test='change-password-submit']",
+          "test_data": ""
+        },
+        {
+          "step_type": "And",
+          "page_slug": "account_profile",
+          "action_description": "Simultaneously, another instance of the user updates the 'Phone' field with a different number",
+          "target_locator": "[data-test='phone']",
+          "test_data": "0123456789"
+        },
+        {
+          "step_type": "Then",
+          "page_slug": "account_profile",
+          "action_description": "The UI should display a success message for the first update",
+          "target_locator": "",
+          "test_data": "Profile updated successfully."
+        },
+        {
+          "step_type": "And",
+          "page_slug": "account_profile",
+          "action_description": "The UI should display an error message for the second update",
+          "target_locator": "",
+          "test_data": "Profile update failed due to concurrent modification."
+        }
+      ]
+    }
+  ]
+}

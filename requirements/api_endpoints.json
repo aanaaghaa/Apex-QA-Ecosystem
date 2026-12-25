@@ -1,0 +1,21 @@
+{
+    "base_api_url": "http://localhost:8091",
+    "endpoints": {
+      "register_user": {
+        "method": "POST",
+        "path": "/users/register",
+        "payload_keys": ["first_name", "last_name", "address", "city", "state", "country", "postcode", "phone", "dob", "password", "email"],
+        "constraints": "address MUST be an object: {\"street\": \"123 Main St\", \"city\": \"Anytown\", \"state\": \"CA\", \"country\": \"US\", \"postal_code\": \"12345\"}; password MUST be unique/uncompromised with uppercase, lowercase, number, and symbol (e.g., 'ApexQa#9482!Tz')"
+      },
+      "login_user": {
+        "method": "POST",
+        "path": "/users/login",
+        "payload_keys": ["email", "password"]
+      },
+      "get_products": {
+        "method": "GET",
+        "path": "/products"
+      }
+    }
+  }
+  

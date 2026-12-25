@@ -1,0 +1,14 @@
+# Secrets & Environment
+.env
+*.pem
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node & Playwright Cache
+automation/node_modules/
+automation/test-results/
+/temp/

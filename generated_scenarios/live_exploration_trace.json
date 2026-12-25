@@ -1,0 +1,97 @@
+[
+  {
+    "scenario": "Positive E2E: Guest Multi-Item Checkout with Cart Concurrency",
+    "verified_actions": [
+      {
+        "failed_action": "click",
+        "selector": "button[data-test='category-01H...']",
+        "error": "Locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator(\"button[data-test='category-01H...']\").first\n"
+      },
+      {
+        "failed_action": "click",
+        "selector": "text=Power Tools",
+        "error": "Locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for get_by_text(\"text=Power Tools\").first\n"
+      },
+      {
+        "failed_action": "click",
+        "selector": "text=Power Tools",
+        "error": "Locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for get_by_text(\"text=Power Tools\").first\n"
+      },
+      {
+        "failed_action": "click",
+        "selector": "text=Power Tools",
+        "error": "Locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for get_by_text(\"text=Power Tools\").first\n"
+      },
+      {
+        "failed_action": "click",
+        "selector": "text=Power Tools",
+        "error": "Locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for get_by_text(\"text=Power Tools\").first\n"
+      },
+      {
+        "failed_action": "click",
+        "selector": "checkbox \"Power Tools\"",
+        "error": "Locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for get_by_text(\"checkbox \\\"Power Tools\\\"\").first\n"
+      },
+      {
+        "failed_action": "click",
+        "selector": "checkbox \"Power Tools\"",
+        "error": "Locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for get_by_text(\"checkbox \\\"Power Tools\\\"\").first\n"
+      },
+      {
+        "failed_action": "click",
+        "selector": "text=Power Tools",
+        "error": "Locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for get_by_text(\"text=Power Tools\").first\n"
+      },
+      {
+        "failed_action": "click",
+        "selector": "checkbox \"Power Tools\"",
+        "error": "Locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for get_by_text(\"checkbox \\\"Power Tools\\\"\").first\n"
+      },
+      {
+        "failed_action": "click",
+        "selector": "checkbox \"Power Tools\"",
+        "error": "Locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for get_by_text(\"checkbox \\\"Power Tools\\\"\").first\n"
+      },
+      {
+        "failed_action": "click",
+        "selector": "text=Power Tools",
+        "error": "Locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for get_by_text(\"text=Power Tools\").first\n"
+      },
+      {
+        "failed_action": "click",
+        "selector": "text=\"Power Tools\"",
+        "error": "Locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for get_by_text(\"text=\\\"Power Tools\\\"\").first\n"
+      },
+      {
+        "failed_action": "click",
+        "selector": "checkbox \"Power Tools\"",
+        "error": "Locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for get_by_text(\"checkbox \\\"Power Tools\\\"\").first\n"
+      },
+      {
+        "failed_action": "click",
+        "selector": "checkbox \"Power Tools\"",
+        "error": "Locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for get_by_text(\"checkbox \\\"Power Tools\\\"\").first\n"
+      },
+      {
+        "failed_action": "click",
+        "selector": "checkbox \"Power Tools\"",
+        "error": "Locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for get_by_text(\"checkbox \\\"Power Tools\\\"\").first\n"
+      },
+      {
+        "failed_action": "click",
+        "selector": "checkbox \"Power Tools\"",
+        "error": "Locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for get_by_text(\"checkbox \\\"Power Tools\\\"\").first\n"
+      },
+      {
+        "failed_action": "click",
+        "selector": "checkbox \"Power Tools\"",
+        "error": "Locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for get_by_text(\"checkbox \\\"Power Tools\\\"\").first\n"
+      },
+      {
+        "failed_action": "click",
+        "selector": "checkbox \"Power Tools\"",
+        "error": "Locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for get_by_text(\"checkbox \\\"Power Tools\\\"\").first\n"
+      }
+    ]
+  }
+]
